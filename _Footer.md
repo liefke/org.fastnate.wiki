@@ -1,1 +1,1 @@
-What is Fastnate? Read more at [fastnate.org](fastnate.org).
+What is Fastnate? Read more at [fastnate.org](http://fastnate.org).
