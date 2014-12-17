@@ -1,6 +1,6 @@
 [Introduction](http://fastnate.org/#introduction)
 
-[FirstSteps]
+[First Steps](FirstSteps)
 
 [Further documentation](http://fastnate.org/#documentation)
 
