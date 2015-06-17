@@ -75,7 +75,7 @@ Run _org.fastnate.data.EntityImporter_. Either with a "hand made" classpath or w
 	<plugins>
 		<plugin>
 			<groupId>org.fastnate</groupId>
-			<artifactId>fastnate-data</artifactId>
+			<artifactId>fastnate-maven-plugin</artifactId>
 			<version>...</version>
 			<executions>
 				<execution>
