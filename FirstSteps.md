@@ -92,6 +92,8 @@ Run _org.fastnate.data.EntityImporter_. Either with a "hand made" classpath or w
 </build>
 ```
 
+Further configuration parameters can be fined in the [documentation of the maven plugin](http://api.fastnate.org/latest/fastnate-maven-plugin/import-data-mojo.html).
+
 ## 5. Finished
 
 If everything succeeds you will find a new file _data.sql_ - either in your target/classes directory (in Maven) or in your working directory (if you started the EntityImporter manually):
