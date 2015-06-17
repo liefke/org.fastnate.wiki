@@ -92,7 +92,7 @@ Run _org.fastnate.data.EntityImporter_. Either with a "hand made" classpath or w
 </build>
 ```
 
-Further configuration parameters can be fined in the [documentation of the maven plugin](http://api.fastnate.org/latest/fastnate-maven-plugin/import-data-mojo.html).
+Further configuration parameters can be found in the [documentation of the maven plugin](http://api.fastnate.org/latest/fastnate-maven-plugin/import-data-mojo.html).
 
 ## 5. Finished
 
