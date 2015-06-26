@@ -9,9 +9,9 @@ This page will show you a short introduction for using _fastnate-data_ and _fast
 
 ## Before we can start
 
-We assume that you've got a JPA project already. If you don't - you could use [fastnate-examples](/liefke/org.fastnate/tree/master/fastnate-examples) as blueprint. But remember that this one contains most of the steps we will do in the following chapters.
+We assume that you've got a JPA project already. If you don't - you could use [fastnate-examples](/liefke/org.fastnate/tree/master/fastnate-examples) as blueprint. But remember that this one contains already most of the steps we will do in the following chapters.
 
-We are using [Lombok](http://projectlombok.org/) for generating obvious code snippets like getters, setters and constructors. Even if you don't Lombok (until now), the used annotations should be self explaining - and you can look up any of them in the [feature overview of Lombok](http://projectlombok.org/features/index.html).
+We are using [Lombok](http://projectlombok.org/) for generating obvious code snippets like getters, setters and constructors. Even if you don't know Lombok (until now), the used annotations should be self explaining - and you can look up any of them in the [feature overview of Lombok](http://projectlombok.org/features/index.html). You can replace the annotations with [Delombok](https://projectlombok.org/features/delombok.html) if you feel that it helps to understand the code. 
 
 ## 1. Attach Fastnate to your compile path
 
@@ -45,8 +45,6 @@ public class Person {
 }
 ```
 
-_(We have stripped the implementation of equals() and hashcode() to keep things short, in a real world application you will have to add both of them)_
-
 ## 3. Build your test data
 
 Implement _org.fastnate.data.DataProvider_ and create you example entities:
@@ -54,11 +52,12 @@ Implement _org.fastnate.data.DataProvider_ and create you example entities:
 ```java
 package org.fastnate.examples.data;
 
-public class PersonData implements DataProvider {
+public class PersonData extends AbstractDataProvider {
 
 	@Getter
 	private final List<Person> entities = new ArrayList<>();
 
+	@Override
 	public void buildEntities() throws IOException {
 		this.entities.add(new Person("Nate", "Smith"));
 		this.entities.add(new Person("Natalie", "Smith"));
@@ -83,7 +82,7 @@ Run _org.fastnate.data.EntityImporter_. Either with a "hand made" classpath or w
 						<goal>import-data</goal>
 					</goals>
 					<configuration>
-						<packages>org.fastnate.examples</packages>
+						<packages>org.fastnate.examples.data</packages>
 					</configuration>
 				</execution>
 			</executions>
