@@ -17,6 +17,18 @@ We are using [Lombok](http://projectlombok.org/) for generating obvious code sni
 
 Either download and add `fastnate-data` and `fastnate-generator` manually or attach `fastnate-data` to your Maven project - both is described on our [download page](http://fastnate.org/#download).
 
+Here is the example of embedding it in your Maven pom.xml:
+
+```
+<dependencies>
+	<dependency>
+		<groupId>org.fastnate</groupId>
+		<artifactId>fastnate-data</artifactId>
+		<version>1.1.0-CR1</version>
+	</dependency>
+</dependencies>
+```
+
 ## 2. Define your entity classes
 
 If you haven't created an entity class up to now, here is an example:
@@ -75,7 +87,7 @@ Run _org.fastnate.data.EntityImporter_. Either with a "hand made" classpath or w
 		<plugin>
 			<groupId>org.fastnate</groupId>
 			<artifactId>fastnate-maven-plugin</artifactId>
-			<version>...</version>
+			<version>1.1.0-CR1</version>
 			<executions>
 				<execution>
 					<goals>
