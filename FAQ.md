@@ -3,7 +3,41 @@
 You can find here frequently asked questions about Fastnate.
 
 ### What type of databases are supported?
-For a complete list see the implementation of GeneratorDialect [here](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect). But you can always write your own dialect!
+Fastnate tries to support the majority of popular databases. For a complete list see the implementations of `GeneratorDialect` [in the dialect package](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect). If the database of your choice is not available, it is really easy to write your own [dialect](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect/GeneratorDialect).
+
+### Which JPA implementations are supported?
+The first version of Fastnate was tested with Hibernate only, as this is integrated in one of the most popular application servers JBoss/WildFly. But as some details are different in other JPA implementations we plan to support those as well in our issue [#1](https://github.com/liefke/org.fastnate/issues/1).
+
+### Which JPA features are supported?
+Fastnate supports nearly all features that are necessary when creating a new project, where you can define your own database model, while it ignores some features that are only necessary in more complex scenarios. Here is a complete list of the annotations and `enum` values supported in the latest version:
+
+* `@Access`/`AccessType` :white_check_mark:
+* `@AssociationOverride`/`@AssociationOverrides` :white_check_mark:
+* `AttributeConverter` :x:
+* `@AttributeOverride`/`AttributeOverrides` :white_check_mark:
+* `@Basic` :white_check_mark:
+* `@CollectionTable` :white_check_mark:
+* `@Column` :white_check_mark:
+* `@Convert`/`Converter`/`@Converts` :x:
+* `@DiscriminatorColumn`/`DiscriminatorType`/`DiscriminatorValue` :white_check_mark:
+* `@ElementCollection` :white_check_mark:
+* `@Embeddable`/`@Embedded` :white_check_mark:
+* `@EmbeddedId` (:white_check_mark:) (only for an embeddable with a single attribute or together with `@MapsId`, see [issue #2](https://github.com/liefke/org.fastnate/issues/2))
+* `@Entity` :white_check_mark:
+* `@Enumerated`/`EnumType` :white_check_mark:
+* `@ForeignKey` :x: (Fastnate won't check for any ForingKey constraints, but it will at least generate valid SQL)
+* `@GeneratedValue`/`GenerationType` (:white_check_mark:) (`GenerationType.TABLE` is currently not supported, see [issue #7](https://github.com/liefke/org.fastnate/issues/7))
+* `@Id` :white_check_mark:
+* `@IdClass` :x: (see [issue #2](https://github.com/liefke/org.fastnate/issues/2))
+* `@Inheritance`/`@InheritanceType` :white_check_mark: 
+* `@JoinColumn`/`@JoinColumns`/`@JoinTable` :white_check_mark: 
+* `@Lob` :white_check_mark: 
+* `@ManyToMany`/`@ManyToOne`/`@OneToMany`/`@OneToOne` :white_check_mark: 
+* ...
+
+Some remarks:
+* The `schema` and `catalog` attributes are ignored for all `...Table` annotations
+
 
 ### Why isn't the import-data task recreating my SQL file, I've changed something relevant?
 The Fastnate _import-data_ maven task is an incremental task. This means that it only starts the SQL generation, if something relevant has changed. How does it know that a relevant change exists? It tries to guess from the following:
