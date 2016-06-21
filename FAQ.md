@@ -25,7 +25,7 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 * `@EmbeddedId` (:white_check_mark:) (only for an embeddable with a single attribute or together with `@MapsId`, see [issue #2](https://github.com/liefke/org.fastnate/issues/2))
 * `@Entity` :white_check_mark:
 * `@Enumerated`/`EnumType` :white_check_mark:
-* `@ForeignKey` :x: (Fastnate won't check for any ForeingKey constraints, but it will at least generate valid SQL)
+* `@ForeignKey` :x: (Fastnate won't check for any ForeignKey constraints)
 * `@GeneratedValue`/`GenerationType` (:white_check_mark:) (`GenerationType.TABLE` is currently not supported, see [issue #7](https://github.com/liefke/org.fastnate/issues/7))
 * `@Id` :white_check_mark:
 * `@IdClass` :x: (see [issue #2](https://github.com/liefke/org.fastnate/issues/2))
@@ -53,7 +53,7 @@ Some remarks:
 * The `schema` and `catalog` attributes are ignored for all `...Table` annotations
 
 
-### Why isn't the import-data task recreating my SQL file, I've changed something relevant?
+### Why didn't the import-data task rewrite my SQL file, I've changed something relevant?
 The Fastnate _import-data_ maven task is an incremental task. This means that it only starts the SQL generation, if something relevant has changed. How does it know that a relevant change exists? It tries to guess from the following:
 
 * The settings have changed.
