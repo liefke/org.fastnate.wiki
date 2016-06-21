@@ -9,7 +9,7 @@ Fastnate tries to support the majority of popular databases. For a complete list
 The first version of Fastnate was tested with Hibernate only, as this is integrated in one of the most popular application servers JBoss/WildFly. But as some details are different in other JPA implementations we plan to support those as well in our issue [#1](https://github.com/liefke/org.fastnate/issues/1).
 
 ### Which JPA features are supported?
-Fastnate supports nearly all features that are necessary when creating a new project, where you can define your own database model, while it ignores some features that are only necessary in more complex scenarios. Here is a complete list of the annotations and `enum` values supported in the latest version:
+Fastnate supports nearly all features that are necessary when creating a new project, where you can define your own database model, while it ignores some features that are only necessary in more complex scenarios. Here is a complete list of the SQL relevant annotations and `enum` values that are supported in the latest version:
 
 * `@Access`/`AccessType` :white_check_mark:
 * `@AssociationOverride`/`@AssociationOverrides` :white_check_mark:
@@ -25,7 +25,7 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 * `@EmbeddedId` (:white_check_mark:) (only for an embeddable with a single attribute or together with `@MapsId`, see [issue #2](https://github.com/liefke/org.fastnate/issues/2))
 * `@Entity` :white_check_mark:
 * `@Enumerated`/`EnumType` :white_check_mark:
-* `@ForeignKey` :x: (Fastnate won't check for any ForingKey constraints, but it will at least generate valid SQL)
+* `@ForeignKey` :x: (Fastnate won't check for any ForeingKey constraints, but it will at least generate valid SQL)
 * `@GeneratedValue`/`GenerationType` (:white_check_mark:) (`GenerationType.TABLE` is currently not supported, see [issue #7](https://github.com/liefke/org.fastnate/issues/7))
 * `@Id` :white_check_mark:
 * `@IdClass` :x: (see [issue #2](https://github.com/liefke/org.fastnate/issues/2))
@@ -33,7 +33,21 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 * `@JoinColumn`/`@JoinColumns`/`@JoinTable` :white_check_mark: 
 * `@Lob` :white_check_mark: 
 * `@ManyToMany`/`@ManyToOne`/`@OneToMany`/`@OneToOne` :white_check_mark: 
-* ...
+* `@MapKey` :x:
+* `@MapKeyColumn`/`@MapKeyEnumerated`/`@MapKeyTemporal` :white_check_mark: 
+* `@MapKeyJoinColumn`/`@MapKeyJoinColumns` :white_check_mark: 
+* `@MappedSuperclass` :white_check_mark: 
+* `@MapsId` :white_check_mark: 
+* `@OrderColumn` :white_check_mark: 
+* `@PrimaryKeyJoinColumn` :white_check_mark: 
+* `@PrimaryKeyJoinColumns` :x: (see [issue #2](https://github.com/liefke/org.fastnate/issues/2))
+* `@SecondaryTable`/`@SecondaryTables` :x:
+* `@SequenceGenerator` :white_check_mark:
+* `@Table` :white_check_mark: 
+* `@TableGenerator` :x: (see [issue #7](https://github.com/liefke/org.fastnate/issues/7))
+* `@Temporal`/`TemporalType` :white_check_mark: 
+* `@Transient` :white_check_mark: 
+* `@Version` :x:
 
 Some remarks:
 * The `schema` and `catalog` attributes are ignored for all `...Table` annotations
