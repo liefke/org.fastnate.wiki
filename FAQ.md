@@ -6,7 +6,7 @@ You can find here frequently asked questions about Fastnate.
 Fastnate tries to support the majority of popular databases. For a complete list see the implementations of `GeneratorDialect` [in the dialect package](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect). If the database of your choice is not available, it is really easy to write your own [dialect](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect/GeneratorDialect).
 
 ### Which JPA implementations are supported?
-The first version of Fastnate was tested with Hibernate only, as this is integrated in one of the most popular application servers JBoss/WildFly. But as some details are different in other JPA implementations we plan to support those as well in our issue [#1](https://github.com/liefke/org.fastnate/issues/1).
+The first version of Fastnate was tested with Hibernate only, as this is integrated in one of the most popular application servers JBoss/WildFly. But as some details are different in other JPA implementations we plan to support those as well in our [issue #1](https://github.com/liefke/org.fastnate/issues/1).
 
 ### Which JPA features are supported?
 Fastnate supports nearly all features that are necessary when creating a new project, where you can define your own database model, while it ignores some features that are only necessary in more complex scenarios. Here is a complete list of the SQL relevant annotations and `enum` values that are supported in the latest version:
@@ -14,12 +14,12 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 * `@Access`/`AccessType` :white_check_mark:
 * `@AssociationOverride`/`@AssociationOverrides` :white_check_mark:
 * `AttributeConverter` :x:
-* `@AttributeOverride`/`AttributeOverrides` :white_check_mark:
+* `@AttributeOverride`/`@AttributeOverrides` :white_check_mark:
 * `@Basic` :white_check_mark:
 * `@CollectionTable` :white_check_mark:
 * `@Column` :white_check_mark:
 * `@Convert`/`Converter`/`@Converts` :x:
-* `@DiscriminatorColumn`/`DiscriminatorType`/`DiscriminatorValue` :white_check_mark:
+* `@DiscriminatorColumn`/`@DiscriminatorType`/`@DiscriminatorValue` :white_check_mark:
 * `@ElementCollection` :white_check_mark:
 * `@Embeddable`/`@Embedded` :white_check_mark:
 * `@EmbeddedId` (:white_check_mark:) (only for an embeddable with a single attribute or together with `@MapsId`, see [issue #2](https://github.com/liefke/org.fastnate/issues/2))
