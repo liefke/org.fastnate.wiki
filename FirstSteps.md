@@ -114,4 +114,4 @@ INSERT INTO Person (firstName, lastName) VALUES ('Nate', 'Smith');
 INSERT INTO Person (firstName, lastName) VALUES ('Natalie', 'Smith'); 
 ```
 
-To go on further read the (How-tos)[HOWTO] or (FAQs)[FAQ].
+To go on further read the [How-tos](HOWTO) or [FAQs](FAQ).
