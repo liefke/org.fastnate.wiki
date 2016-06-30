@@ -2,14 +2,14 @@
 
 Fastnate currently provides three different parts:
 * The generator itself in _fastnate-generator_, which takes any JPA annotated entities and generates a SQL file on the fly. Use this one if you want to have full control over the generated SQL file or if you have really a big amount of data that you want to import. We call that the _push API_, as you have to push your data into Fastnate.
-* The entity importer in _fastnate-data_, which finds all creators of test entities automatically, collects all data and writes the SQL file in the end. Use this if the amount of created entities is small enough to fit into memory at ones and if you would like to start immediately. Thats why we will demonstrate that one first. We call this the _pull API_, as it asks every provider for the data.
+* The entity importer in _fastnate-data_, which finds all creators of entities automatically, collects all data and writes the SQL file in the end. Use this if the amount of created entities is small enough to fit into memory at ones and if you would like to start immediately. Thats why we will demonstrate that one first. We call this the _pull API_, as it asks every provider for the data.
 * Last but not least we've got the _fastnate-maven-plugin_, which makes it easy to use the entity importer in Maven or Eclipse.
 
 This page will show you a short introduction for using _fastnate-data_ and _fastnate-maven-plugin_.
 
 ## Before we can start
 
-We assume that you've got a JPA project already. If you don't - you could use [fastnate-examples](/liefke/org.fastnate/tree/master/fastnate-examples) as blueprint. But remember that this one contains already most of the steps we will do in the following chapters.
+We assume that you've got a JPA project already. If you don't - you could use [fastnate-examples](/liefke/org.fastnate/tree/master/fastnate-examples) as blueprint. But remember that this one contains most of the steps already which we will do in the following chapters.
 
 We are using [Lombok](http://projectlombok.org/) for generating obvious code snippets like getters, setters and constructors. Even if you don't know Lombok (until now), the used annotations should be self explaining - and you can look up any of them in the [feature overview of Lombok](http://projectlombok.org/features/index.html). You can replace the annotations with [Delombok](https://projectlombok.org/features/delombok.html) if you feel that it helps to understand the code. 
 
@@ -114,4 +114,4 @@ INSERT INTO Person (firstName, lastName) VALUES ('Nate', 'Smith');
 INSERT INTO Person (firstName, lastName) VALUES ('Natalie', 'Smith'); 
 ```
 
-That's it. For now.
+To go on further read the (How-tos)[HOWTO] or (FAQs)[FAQ].
