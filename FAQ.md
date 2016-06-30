@@ -52,6 +52,12 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 Some remarks:
 * The `schema` and `catalog` attributes are ignored for all `...Table` annotations
 
+### Which validators are applied during creation of SQL?
+
+Only a small subset of _Bean Validators_ are applied:
+
+* `javax.validation.constraints.NotNull`
+* `javax.validation.constraints.Size`
 
 ### Why didn't the import-data task rewrite my SQL file, I've changed something relevant?
 The Fastnate _import-data_ maven task is an incremental task. This means that it only starts the SQL generation, if something relevant has changed. How does it know that a relevant change exists? It tries to guess from the following:
