@@ -26,7 +26,7 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 * `@Entity` :white_check_mark:
 * `@Enumerated`/`EnumType` :white_check_mark:
 * `@ForeignKey` :x: (Fastnate won't check for any ForeignKey constraints)
-* `@GeneratedValue`/`GenerationType` (:white_check_mark:) (`GenerationType.TABLE` is currently not supported, see [issue #7](https://github.com/liefke/org.fastnate/issues/7))
+* `@GeneratedValue`/`GenerationType` :white_check_mark:
 * `@Id` :white_check_mark:
 * `@IdClass` :x: (see [issue #2](https://github.com/liefke/org.fastnate/issues/2))
 * `@Inheritance`/`@InheritanceType` :white_check_mark: 
@@ -44,7 +44,7 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 * `@SecondaryTable`/`@SecondaryTables` :x:
 * `@SequenceGenerator` :white_check_mark:
 * `@Table` :white_check_mark: 
-* `@TableGenerator` :x: (see [issue #7](https://github.com/liefke/org.fastnate/issues/7))
+* `@TableGenerator` :white_check_mark:
 * `@Temporal`/`TemporalType` :white_check_mark: 
 * `@Transient` :white_check_mark: 
 * `@Version` :x:
