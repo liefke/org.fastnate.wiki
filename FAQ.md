@@ -33,7 +33,7 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 * `@JoinColumn`/`@JoinColumns`/`@JoinTable` :white_check_mark: 
 * `@Lob` :white_check_mark: 
 * `@ManyToMany`/`@ManyToOne`/`@OneToMany`/`@OneToOne` :white_check_mark: 
-* `@MapKey` :x:
+* `@MapKey` :white_check_mark:
 * `@MapKeyColumn`/`@MapKeyEnumerated`/`@MapKeyTemporal` :white_check_mark: 
 * `@MapKeyJoinColumn`/`@MapKeyJoinColumns` :white_check_mark: 
 * `@MappedSuperclass` :white_check_mark: 
