@@ -47,7 +47,7 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 * `@TableGenerator` :white_check_mark:
 * `@Temporal`/`TemporalType` :white_check_mark: 
 * `@Transient` :white_check_mark: 
-* `@Version` :x: (see [issue #11](https://github.com/liefke/org.fastnate/issues/11))
+* `@Version` :white_check_mark:
 
 Some remarks:
 * The `schema` and `catalog` attributes are ignored for all `...Table` annotations
