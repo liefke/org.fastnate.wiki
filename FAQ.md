@@ -5,6 +5,8 @@ You can find here frequently asked questions about Fastnate.
 ### What type of databases are supported?
 Fastnate tries to support the majority of popular databases. For a complete list see the implementations of `GeneratorDialect` [in the dialect package](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect). If the database of your choice is not available, it is really easy to write your own [dialect](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect/GeneratorDialect).
 
+Remark: Support for Microsoft SQL Server is experimental at the moment - full test coverage is planned in [issue #14](https://github.com/liefke/org.fastnate/issues/14)
+
 ### Which JPA implementations are supported?
 The first version of Fastnate was tested with Hibernate only, as this is integrated in one of the most popular application servers JBoss/WildFly. But as some details are different in other JPA implementations we plan to support those as well in our [issue #1](https://github.com/liefke/org.fastnate/issues/1).
 
@@ -58,6 +60,10 @@ Only a small subset of _Bean Validators_ are applied:
 
 * `javax.validation.constraints.NotNull`
 * `javax.validation.constraints.Size`
+
+### Are mapping files supported?
+
+No, but if you would like to use Fastnate for a project which needs mapping files, there is [issue #13](https://github.com/liefke/org.fastnate/issues/13) which you can comment on.
 
 ### Why didn't the import-data task rewrite my SQL file, I've changed something relevant?
 The Fastnate _import-data_ maven task is an incremental task. This means that it only starts the SQL generation, if something relevant has changed. How does it know that a relevant change exists? It tries to guess from the following:
