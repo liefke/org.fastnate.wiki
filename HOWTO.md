@@ -1,6 +1,6 @@
 This page shows complex examples for working with Fastnate. The full source code can be found in the [fastnate-examples module](https://github.com/liefke/org.fastnate/tree/master/fastnate-examples/src/main/java/org/fastnate/examples)
 
-For easier questions you should check the [FAQ](FAQ).
+For easier questions you should check the [FAQ](FAQ). If you have any other question, don't hesitate to ask (for example [here](/liefke/org.fastnate/issues))
 
 ## How to import data with a DataProvider
 
