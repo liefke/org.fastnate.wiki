@@ -50,19 +50,25 @@ public class OrganisationData extends AbstractCsvDataProvider<Organisation> {
 
 As long as the values in the CSV file are separated by `;` and the header line contains the property names for every column, there is nothing more to do.
 
-To map a column to a different property or to ignore a column, you can add a mapping in the constructor:
+To map a column to a different property, to use a different converter or to ignore a column completely, you can configure the mapping in the constructor:
 
 	public OrganisationData(final File importPath) {
 		super(new File(importPath, "organisations.csv"));
 
 		// Map the "web" column to the "url" property
 		addColumnMapping("web", "url");
-		
-                // Ignore a specific column
-                addIgnoredColumn("comment");
 
-                // Or ignore all unknown columns
-                setIgnoreUnknownColumns(true);
+		// Add a currency converter for the profit column
+		addConverter("profit", new CsvFormatConverter<Float>(NumberFormat.getCurrencyInstance(Locale.ENGLISH)));
+
+		// Add a entity lookup for the parent column
+		addConverter("parent", CsvMapConverter.create(this.byName));
+		
+		// Ignore a specific column
+		addIgnoredColumn("comment");
+
+		// Or ignore all unknown columns
+		setIgnoreUnknownColumns(true);
 	}
 
 
