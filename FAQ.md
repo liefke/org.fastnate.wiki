@@ -2,10 +2,8 @@
 
 You can find here frequently asked questions about Fastnate.
 
-### What type of databases are supported?
+### What types of databases are supported?
 Fastnate tries to support the majority of popular databases. For a complete list see the implementations of `GeneratorDialect` [in the dialect package](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect). If the database of your choice is not available, it is really easy to write your own [dialect](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect/GeneratorDialect).
-
-Remark: Support for Microsoft SQL Server is experimental at the moment - full test coverage is planned in [issue #14](https://github.com/liefke/org.fastnate/issues/14)
 
 ### Which JPA implementations are supported?
 The first version of Fastnate was tested with Hibernate only, as this is integrated in one of the most popular application servers JBoss/WildFly. But as some details are different in other JPA implementations we plan to support those as well in our [issue #1](https://github.com/liefke/org.fastnate/issues/1).
