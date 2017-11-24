@@ -1,6 +1,6 @@
 # Comparing performance of Hibernate and Fastnate
 
-We've have written a [small test](https://github.com/liefke/org.fastnate/blob/master/fastnate-generator/src/test/java/org/fastnate/generator/test/performance/PerformanceTest.java) to demonstrate the performance boost you can achieve when using Fastnate.
+We have written a [small test](https://github.com/liefke/org.fastnate/blob/master/fastnate-generator/src/test/java/org/fastnate/generator/test/performance/PerformanceTest.java) to demonstrate the performance boost you can achieve when using Fastnate.
 
 The results are quite impressive:
 
