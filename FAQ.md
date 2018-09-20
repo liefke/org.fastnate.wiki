@@ -13,12 +13,12 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 
 * `@Access`/`AccessType` :white_check_mark:
 * `@AssociationOverride`/`@AssociationOverrides` :white_check_mark:
-* `AttributeConverter` :x:
+* `AttributeConverter`/`@Converter`/`@Converts` (:white_check_mark:) (see `@Convert` below for restrictions)
 * `@AttributeOverride`/`@AttributeOverrides` :white_check_mark:
 * `@Basic` :white_check_mark:
 * `@CollectionTable` :white_check_mark:
 * `@Column` :white_check_mark:
-* `@Convert`/`Converter`/`@Converts` :x:
+* `@Convert` (:white_check_mark:) (only if specified on an attribute with a specific converter, see [issue #36](https://github.com/liefke/org.fastnate/issues/36))
 * `@DiscriminatorColumn`/`@DiscriminatorType`/`@DiscriminatorValue` :white_check_mark:
 * `@ElementCollection` :white_check_mark:
 * `@Embeddable`/`@Embedded` :white_check_mark:
