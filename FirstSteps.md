@@ -105,6 +105,8 @@ Run _org.fastnate.data.EntityImporter_. Either with a "hand made" classpath or w
 
 Further configuration parameters can be found in the [documentation of the maven plugin](http://api.fastnate.org/latest/fastnate-maven-plugin/import-data-mojo.html).
 
+Please note that the plugin is bound to the `process-classes` phase, because Fastnate needs the compiled classes to run. So `mvn compile` won't trigger the generation, while `mvn process-classes` or any later phase like `mvn test` or `mvn package` will do. You can even invoke the plugin directly (if your classes are already compiled) with `mvn org.fastnate:fastnate-maven-plugin:import-data`.
+
 ## 5. Finished
 
 If everything succeeds you will find a new file _data.sql_ - either in your target/classes directory (in Maven) or in your working directory (if you started the EntityImporter manually):
