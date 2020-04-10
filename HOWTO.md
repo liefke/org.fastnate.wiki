@@ -127,3 +127,5 @@ As we don't want to run the Hibernate-Tools against the online database configur
     # If you turned on any second level cache in the persistence.xml, you will need to turn it of:
     hibernate.cache.use_second_level_cache=false
     hibernate.cache.use_query_cache=false
+
+To generate the schema you only need to call `mvn -Pgenerate-schema` now.
