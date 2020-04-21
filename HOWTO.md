@@ -1,16 +1,38 @@
-This page shows complex examples for working with Fastnate. The full source code can be found in the [fastnate-examples module](https://github.com/liefke/org.fastnate/tree/master/fastnate-examples/src/main/java/org/fastnate/examples)
+This page shows examples for working with Fastnate. The full source code can be found in the [fastnate-examples module](/liefke/org.fastnate/tree/master/fastnate-examples/src/main/java/org/fastnate/examples)
 
-For easier questions you should check the [FAQ](FAQ). If you have any other question, don't hesitate to ask (for example [here](/liefke/org.fastnate/issues))
+For easier questions you should check the [FAQ](FAQ). If you have any other question, don't hesitate to ask (for example [here](/liefke/org.fastnate/issues)).
 
-## How to import data with a DataProvider
+## How to import data without writing any line of code
 
-When using the _fastnate-data_ module it is very easy to create the entities that will added to a `data.sql`.
+Fastnate will try to import every file which is somewhere in the `entities` folder of your _data folder_. Your _data folder_ is a setting which you may configure using the property `fastnate.data.folder` and which defaults to `data`. This means, it will look for a folder in your current directory or in your class path which is called `data`.
+
+See this data folder as an example: [fastnate-examples/src/main/data/entities](/liefke/org.fastnate/tree/master/fastnate-examples/src/main/data/entities)
+
+Out of the box _fastnate-data_ is only able to import XML files from the entities folder. If you include the _fastnate-csv_ module, you can even read from CSV files. Both types are read in a generic fashion by mapping the names of the JPA properties in the entities to the columns resp. elements of the files.
+
+Here is an extract of the XML file:
+```
+<Persons>
+	<Person firstName="Jude" lastName="Smith" organisation="Alphabet Inc." active="true" entryDate="2013-01-31">
+		<supervisor>
+			<Person firstName="Mark" lastName="Unknown" organisation="Alphabet Inc." active="yes" />
+		</supervisor>
+		...
+	</Person>
+	...
+</Persons>
+```
+(You can find the full XML file and the example for the CSV file in the mentioned [example folder](/liefke/org.fastnate/tree/master/fastnate-examples/src/main/data/entities))
+
+## How to create a customized import of entities
+
+If you want to create all or some of the entities with code, you can do this with a `DataProvider`. See this [example](/liefke/org.fastnate/blob/master/fastnate-examples/src/main/java/org/fastnate/examples/data/PersonData.java):
 
 ```
-@RequiredArgsConstructor
 public class PersonData extends AbstractDataProvider {
 
-	private final OrganisationData organisations;
+	@Resource       
+	private OrganisationData organisations;
 
 	@Getter
 	private final List<Person> entities = new ArrayList<>();
@@ -19,6 +41,7 @@ public class PersonData extends AbstractDataProvider {
 	@Override
 	public void buildEntities() throws IOException {
 		final Person nate = new Person("Nate", "Smith");
+		nate.setActive(true);
 		nate.setOrganisation(this.organisations.getByName().get("Fastnate"));
 
 		final Person john = new Person("John", "Doe");
@@ -30,53 +53,68 @@ public class PersonData extends AbstractDataProvider {
 
 The referenced OrganisationData class can be found below in the [How to import data from CSV files](#how-to-import-data-from-csv-files) section.
 
-We can reference any data that was created by the injected `DataProviders`, as `buildEntities` of the different `DataProvider`s is called in the order of their creation. The `buildEntities` of any injected `DataProvider` is always called, before my `buildEntities`.
+We can reference any data that was created by the injected `DataProviders`, because `buildEntities()` of the different `DataProvider`s is called in the order of their creation. The `buildEntities()` method of any injected `DataProvider` is always called, before my `buildEntities()` method.
 
 In the above example we don't need to add `nate` to the entities, as `john` references `nate` and all references are persisted as well.
 
-## How to import data from CSV files
-
-Data from CSV files can be read by extending the `AbstractCsvDataProvider`:
+We can even reference any entity which was imported by the generic file importers by its unique key:
 
 ```
-public class OrganisationData extends AbstractCsvDataProvider<Organisation> {
+...
+	@Resource
+	private EntityRegistration entityRegistration;
 
-	public OrganisationData(final File importPath) {
-		super(new File(importPath, "organisations.csv"));
+	public void buildEntities() throws IOException {
+		...
+		this.entityRegistration.invokeOnEntity(Organisation.class, "My Organisation",
+				john.getPreviousOrganisations()::add);
+```
+
+## How to import data from custom CSV files
+
+Data from CSV files which are not an exact mapping of the properties may be read by creating a custom data provider and using the `CsvDataImporter` from the `fastnate-csv` module:
+
+```
+public class OrganisationData extends AbstractDataProvider {
+
+	@Resource
+	private DataFolder dataFolder;
+
+	@Resource
+	private GeneratorContext context;
+
+	@Getter
+	private List<Organisation> entities;
+
+	@Override
+	public void buildEntities() throws IOException {
+		// Lookup the definition of the entity class.
+		final EntityClass<Organisation> entityClass = this.context.getDescription(Organisation.class);
+
+		// Create the importer
+		final CsvDataImporter<Organisation> importer = new CsvDataImporter<>(entityClass);
+
+		// Map the "id" and "name" column with the default mappings
+		importer.addDefaultColumnMapping("id");
+		importer.addDefaultColumnMapping("name");
+
+		// Map the "web" column to the "url" property
+		importer.addColumnMapping("web", Organisation::setUrl);
+
+		// Add a currency converter for the profit column
+		importer.addColumnMapping("profit", float.class,
+				new FormatConverter<>(NumberFormat.getCurrencyInstance(Locale.US)), Organisation::setProfit);
+
+		// Ignore the comment column
+		importer.addIgnoredColumn("comment");
+
+		this.entities = importer.importFile(this.dataFolder.findFile("organisations.csv"));
 	}
 
 }
 ```
 
-As long as the values in the CSV file are separated by `;` and the header line contains the property names for every column, there is nothing more to do.
-
-To map a column to a different property, to use a different converter or to ignore a column completely, you can configure the mapping in the constructor:
-
-	public OrganisationData(final File importPath) {
-		super(new File(importPath, "organisations.csv"));
-
-		// Map the "web" column to the "url" property
-		addColumnMapping("web", "url");
-
-		// Add a currency converter for the profit column
-		addConverter("profit", new CsvFormatConverter<Float>(NumberFormat.getCurrencyInstance(Locale.ENGLISH)));
-
-		// Add a entity lookup for the parent column
-		addConverter("parent", CsvMapConverter.create(this.byName));
-		
-		// Ignore a specific column
-		addIgnoredColumn("comment");
-
-		// Or ignore all unknown columns
-		setIgnoreUnknownColumns(true);
-	}
-
-
-To change the encoding or separator of the CSV files, you will need to overwrite `openCsvListReader`:
-
-	protected CsvListReader openCsvListReader(final File importFile) throws IOException {
-		return new CsvListReader(new InputStreamReader(new FileInputStream(importFile), "your charset"), CsvPreference.EXCEL_PREFERENCE));
-	}
+(this is just an extract, the complete example can be found [here](/liefke/org.fastnate/blob/master/fastnate-examples/src/main/java/org/fastnate/examples/data/OrganisationData.java))
 
 ## How to use Fastnate after going to production mode
 
