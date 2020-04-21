@@ -1,6 +1,10 @@
 # FAQ
 
-You can find here frequently asked questions about Fastnate.
+Here you can find frequently asked questions about Fastnate.
+
+### How can I integrate Fastnate into my own project?
+
+You can find all possible options in the [download section of fastnate.org](https://fastnate.org/#download).
 
 ### What types of databases are supported?
 Fastnate tries to support the majority of popular databases. For a complete list see the implementations of `GeneratorDialect` [in the dialect package](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect). If the database of your choice is not available, it is really easy to write your own [dialect](https://github.com/liefke/org.fastnate/tree/master/fastnate-generator/src/main/java/org/fastnate/generator/dialect/GeneratorDialect).
