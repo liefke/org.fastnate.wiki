@@ -54,7 +54,7 @@ Fastnate supports nearly all features that are necessary when creating a new pro
 * `@Version` :white_check_mark:
 
 Some remarks:
-* The `schema` and `catalog` attributes are ignored for all `...Table` annotations
+* The `schema` and `catalog` attributes are ignored for all `...Table` annotations for versions before Fastnate 1.5.0
 
 ### Which validators are applied during creation of SQL?
 
