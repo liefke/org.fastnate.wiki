@@ -51,7 +51,7 @@ public class PersonData extends AbstractDataProvider {
 }
 ```
 
-The referenced OrganisationData class can be found below in the [How to import data from CSV files](#how-to-import-data-from-csv-files) section.
+The referenced OrganisationData class can be found below in the [How to import data from custom CSV files](#how-to-import-data-from-custom-csv-files) section.
 
 We can reference any data that was created by the injected `DataProviders`, because `buildEntities()` of the different `DataProvider`s is called in the order of their creation. The `buildEntities()` method of any injected `DataProvider` is always called, before my `buildEntities()` method.
 
