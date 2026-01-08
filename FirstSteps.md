@@ -24,7 +24,7 @@ Here is the example of embedding it in your Maven pom.xml:
 	<dependency>
 		<groupId>org.fastnate</groupId>
 		<artifactId>fastnate-data</artifactId>
-		<version>1.5.0</version>
+		<version>1.6.0</version>
 	</dependency>
 </dependencies>
 ```
@@ -87,7 +87,7 @@ Run _org.fastnate.data.EntityImporter_. Either with a "hand made" classpath or w
 		<plugin>
 			<groupId>org.fastnate</groupId>
 			<artifactId>fastnate-maven-plugin</artifactId>
-			<version>1.5.0</version>
+			<version>1.6.0</version>
 			<executions>
 				<execution>
 					<goals>
