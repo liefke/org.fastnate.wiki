@@ -1,8 +1,9 @@
 # First steps with Fastnate
 
-Fastnate currently provides three different parts:
+Fastnate currently provides four different parts:
 * The generator itself in _fastnate-generator_, which takes any JPA annotated entities and generates a SQL file on the fly. Use this one if you want to have full control over the generated SQL file or if you have really a big amount of data that you want to import. We call that the _push API_, as you have to push your data into Fastnate.
 * The entity importer in _fastnate-data_, which finds all creators of entities automatically, collects all data and writes the SQL file in the end. Use this if the amount of created entities is small enough to fit into memory at ones and if you would like to start immediately. Thats why we will demonstrate that one first. We call this the _pull API_, as it asks every provider for the data.
+* The part that is specific to your JPA provider, either _fastnate-hibernate_ or (still in development) _fastnate-eclipselink_
 * Last but not least we've got the _fastnate-maven-plugin_, which makes it easy to use the entity importer in Maven or Eclipse.
 
 This page will show you a short introduction for using _fastnate-data_ and _fastnate-maven-plugin_.
@@ -15,7 +16,7 @@ We are using [Lombok](http://projectlombok.org/) for generating obvious code sni
 
 ## 1. Attach Fastnate to your compile path
 
-Either download and add `fastnate-data` and `fastnate-generator` manually or attach `fastnate-data` to your Maven project - both is described on our [download page](http://fastnate.org/#download).
+Either download and add `fastnate-data`, `fastnate-hibernate` and `fastnate-generator` manually or attach `fastnate-data` and `fastnate-hibernate` to your Maven project - both is described on our [download page](http://fastnate.org/#download).
 
 Here is the example of embedding it in your Maven pom.xml:
 
@@ -24,7 +25,12 @@ Here is the example of embedding it in your Maven pom.xml:
 	<dependency>
 		<groupId>org.fastnate</groupId>
 		<artifactId>fastnate-data</artifactId>
-		<version>1.6.0</version>
+		<version>2.0.0</version>
+	</dependency>
+	<dependency>
+		<groupId>org.fastnate</groupId>
+		<artifactId>fastnate-hibernate</artifactId>
+		<version>2.0.0</version>
 	</dependency>
 </dependencies>
 ```
@@ -87,7 +93,7 @@ Run _org.fastnate.data.EntityImporter_. Either with a "hand made" classpath or w
 		<plugin>
 			<groupId>org.fastnate</groupId>
 			<artifactId>fastnate-maven-plugin</artifactId>
-			<version>1.6.0</version>
+			<version>2.0.0</version>
 			<executions>
 				<execution>
 					<goals>
